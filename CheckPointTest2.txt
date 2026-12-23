@@ -1,0 +1,20 @@
+Q1) I have loss function 
+L(w,b)=1/N { (yi - yi_hat)²
+Where yi_hat = w*xi + b so L is nothing but 
+L(w,b) =1/N {(yi - w*xi -b )² 
+
+Outer function considering u = yi-w*xi-b
+dL/du = u² = 2u = 2(yi - w*xi -b) 
+
+Now with inner function 
+du/dw = yi - w*xi - b = 0 - 1*xi - 0 = -xi 
+
+Multiplying both term 
+dL/dw = dL/du * du/dw 
+= 1/N { 2(yi - w*xi -b) * -xi = 1/N { -2xi (yi - w*xi -b) 
+
+Now with respect to b , the outer derivative is same 
+du/db = yi - wxi -b = 0 - 0 -1 
+dL/db = dL/du * du/db 
+            = 2(yi -w*xi -b) * -1 = -2(yi - w*xi -b)
+

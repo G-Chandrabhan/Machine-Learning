@@ -1,0 +1,65 @@
+Q1. (3 marks) One iteration of Lloyd's algorithm. The eight points are
+(0,0)  (2,0)  (0,2)  (2,2)      (8,8)  (10,8)  (8,10)  (10,10)
+and the two initial centroids are c1 = (1,0) and c2 = (5,5).
+
+(a) Assign every point to a centroid. List the two clusters. (1) 
+(0,0)  (2,0)  (0,2)  (2,2) centroid c1 , so this is cluster 1 
+(8,8)  (10,8)  (8,10)  (10,10) centroid c2 ,this is cluster 2 
+
+(b) Compute the updated centroids. (1) 
+updated c1 = (1,1)
+updated c2 = (9,9)
+(c) Compute the inertia (the within-cluster sum of squared distances) after the update. (1)
+Total inertia = 8+8=16
+
+Q2. (3 marks) For one point in a clustering, the mean distance to the other members of its own cluster is a = 2, 
+and the mean distance to the members of the nearest other cluster is b = 5.
+
+(a) Compute its silhouette score, s = (b - a) / max(a, b). (1) 
+s = 5-2 /max(2,5) = 3/5 
+(b) A second point has a = 5 and b = 2. Compute its score and say what that value tells you about where it sits. (1)
+s = (b - a) / max(a, b) = 2 - 5 /max(5,2) = -3/5 , This point is in wrong cluster.
+(c) A third point scores s = 0.02. What does that mean geometrically? (1)
+The point sits almost right on the boundary (midway) between its own cluster and the nearest neighboring cluster, 
+with overlapping or unclear cluster separation.
+
+Q3.(a) Why does inertia always fall when you increase k, whatever the data? (1) 
+Ans-adding more centroids puts a centroid closer to each point (fewer points per cluster, each closer to its own center), 
+so every point's squared distance to its assigned centroid shrinks or stays the same—never increases.
+
+(b) At k = n the inertia is exactly zero. Given that, what is the elbow method actually looking for? (1)
+Ans-The elbow method looks for the point of diminishing returns—the value of K where adding another cluster stops producing a 
+large drop in inertia and the curve flattens out.
+
+Q4.Twelve points form two tight, well-separated blobs about twelve units apart. You then add a line of eleven evenly spaced points 
+running from the edge of one blob to the edge of the other, each about one unit from the next.
+
+(a) Which linkage merges the two blobs into a single cluster because of that line, and why? (1) (b) Name a linkage that is much less affected by it. (1) (c) A dendrogram merges {A,B} at height 1.0, {C,D} at 1.5, {E,F} at 2.0, {A,B,C,D} at 4.0 and everything at 6.0. How many clusters do you get by cutting at height 3.0, and what are they? (1)
+
+Q5. (3 marks) DBSCAN on six points on a line, at
+
+x = 0, 1, 2, 5, 9, 10
+
+with eps = 1.5 and min_samples = 3 (a point counts itself).
+
+(a) Label every point as core, border or noise. (2) (b) How many clusters does DBSCAN return, and how many points are left as noise? (1)
+
+Q6. (3 marks) PCA on a standardised dataset with four features gives eigenvalues
+
+6, 3, 2, 1
+
+(a) Compute the explained variance ratio of the first two components. (1) (b) How many components do you need to reach 90% of the variance? (1) (c) The four eigenvalues sum to 12. What quantity is that, and what does it tell you about the number of features? (1)
+
+Q7. (3 marks)
+
+(a) You run PCA without centring the data first. What does the first component end up pointing along, and why? (1) (b) What does standardising change about the result, and name one situation where you must do it. (1) (c) Why are the principal components always orthogonal to one another? (1)
+
+Q8. (2 marks) Using Q6's eigenvalues, you keep the first two components and reconstruct the standardised data from them.
+
+(a) What is the total squared reconstruction error, per the eigenvalue identity? (1) (b) Express it as a fraction of the total variance. (1)
+
+Q9. (2 marks) A t-SNE map of your data shows two blobs of roughly equal size, sitting far apart.
+
+(a) Name two things you cannot conclude from that picture. (1) (b) You want to use those two coordinates as features for a model that will later score new customers. Why does that not work? (1)
+
+Q10. (1 mark) Your features are age in years and income in rupees. Why must you scale before running k-means or DBSCAN, and which feature decides the clusters if you do not?
